@@ -1,0 +1,79 @@
+namespaces:
+  bill: bill
+
+applications:
+  pod-utils:
+    image:
+      default: me-central2-docker.pkg.dev/infra-project-production/shopboxo-gcp/pod-utils:release
+    replicas: 0
+    resources:
+      memory: 256Mi
+    env:
+      AWS_PAGER: ""
+    node_selector:
+      nodepool: default
+  
+  metabase:
+    image:
+      default: metabase/metabase
+    replicas: 1
+    resources:
+      memory: 256Mi
+    env:
+      MB_GOOGLE_AUTH_CLIENT_ID: 272370638649-buu5n4vk5cdfosh710de5cjiunfcuq6f.apps.googleusercontent.com
+      MB_GOOGLE_AUTH_AUTO_CREATE_ACCOUNTS_DOMAIN: appboxo.com
+    node_selector:
+      nodepool: default
+
+  bill-backend: 
+    image:
+      default: us-central1-docker.pkg.dev/infra-project-production/bill-shopboxo-gcp/bill-payments-backend:release
+      
+    autoscaling:
+      min_replicas: 8
+      max_replicas: 20
+    resources:
+      requests:
+        cpu: 2000m
+        memory: 8192Mi
+      limits:
+        cpu: 4000m
+        memory: 12288Mi
+    env:
+      AWS_INSTANCE: ecom-backend-staging
+      AWS_REGION: ap-southeast-1
+      ECS_APPLICATION: backend
+      AWS_ENV_SECRET_ARN: ""
+    node_selector:
+      nodepool: default
+      
+  bill-beat-flower: 
+    image:
+      default: us-central1-docker.pkg.dev/infra-project-production/bill-shopboxo-gcp/bill-payments-backend:release #wrongpath write shopboxo-gcp only instead of the bill-shopboxo-gcp (for all)
+    replicas: 1
+    node_selector:
+      nodepool: default
+    env:
+      AWS_INSTANCE: ecom-backend-staging
+      AWS_REGION: ap-southeast-1
+      ECS_APPLICATION: beat_flower
+      AWS_ENV_SECRET_ARN: ""
+  
+  bill-celery: 
+    image:
+      default: us-central1-docker.pkg.dev/infra-project-production/bill-shopboxo-gcp/bill-payments-backend:release
+    replicas: 1
+    node_selector:
+      nodepool: default
+    resources:
+      requests:
+        cpu: 1000m
+        memory: 2048Mi
+      limits:
+        cpu: 4000m
+        memory: 4096Mi
+    env:
+      AWS_INSTANCE: ecom-backend-staging
+      AWS_REGION: ap-southeast-1
+      ECS_APPLICATION: celery
+      AWS_ENV_SECRET_ARN: ""

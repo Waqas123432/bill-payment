@@ -1,0 +1,45 @@
+project_id: infra-project-production
+main_dns_domain:  bill-prod.boxo.io
+vpc:
+  name: bill-gcp-prod-uc-central1
+  region: us-central1
+  zones: [us-central1-a, us-central1-b, us-central1-c]
+  cidr:
+    public: 10.184.0.0/20
+    private: 10.169.0.0/20
+    gke_pods: 10.129.0.0/16
+    gke_services: 10.15.0.0/20
+
+private_dns:
+  private: bill.private
+registry: bill-shopboxo-gcp
+labels:
+  environment: production
+environment: production
+default_proxy_address: "130.211.201.110"
+
+gcs:
+  bill-media: bill-media-us-central1-prod
+
+common:
+  default_certificate: default-certificate-bill-uccentral1
+  gcp_cdn: common-acl
+  alb_ip_address: global-alb-ip-bill-uccentral1
+  https : url-map-https-bill-uccentral1-global
+  http: url-map-http-bill-uccentral1-global
+  endpoint_sec_group: default-endpoint-group-bill-uccentral1
+  sa_jenkins_role: sa_jenkins_bill_connect_uccentral1
+  sa_jenkins: sa-jenkins-bill-uccentral1
+  sa_cf: tf-cf-sa-bill-uccentral1
+  http_proxy: http-proxy-bill-uccentral1-global
+  https_proxy: https-proxy-bill-uccentral1-global
+  http_forwarding_rule: http-fwd-http-bill-uccentral1
+  https_forwarding_rule: https-fwd-http-bill-uccentral1
+  allow_ssh: allow-ssh-bill-uccentral1
+  egress_internet: egress-internet-bill-uccentral1
+  default_be_svc: default-backend-service-bill-uccentral1-global
+  secret_bill_connect_backend: bill-backend-usc1
+  secret_bill_connect_beat_flower: bill-beat-flowermew
+  secret_bill_connect_celery: bill-celery-usc1
+  secret_pod_utils: pod-utils-bill
+  load_balancing_scheme: EXTERNAL_MANAGED
